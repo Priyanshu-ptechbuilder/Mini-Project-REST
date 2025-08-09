@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css" />
+    <title>ALL POSTS</title>
+</head>
+<body>
+    <h1>QUORA POSTS </h1>
+    <% posts.forEach(posts => { %>
+        <div class= "post">
+        <h2 class= "username">@<%= posts.username %></h2>
+        <p class = "content"><%= posts.content %></p>
+        <a href="/posts/<%= posts.id %>">View Details</a>&nbsp;&nbsp;&nbsp;
+        <a href="/posts/<%= posts.id %>/edit">Edit Details</a>&nbsp;&nbsp;&nbsp;
+        <form action="/posts/<%= posts.id %>?_method=DELETE" method = "post">
+            <button type="submit">Delete Post</button>
+        </form>
+        </div>
+    <% }); %>
+
+    <br/><br/>
+    <a href="/posts/new">Create New Posts</a>
+        
+    
+</body>
+</html>
